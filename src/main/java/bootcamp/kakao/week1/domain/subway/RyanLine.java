@@ -6,7 +6,7 @@ import bootcamp.kakao.week1.domain.Station;
 public class RyanLine extends Subway implements Runnable {
 
     public RyanLine() {
-        super("라이언 라인", Station.getAllStations(), 0, 5, false);
+        super("라이언 라인", Station.getAllStations(), 0, 10, false);
     }
 
     /**
@@ -21,34 +21,29 @@ public class RyanLine extends Subway implements Runnable {
         /// 종점이 올 때까지 실행
         while (getCurrentIndex() < lastIdx) {
 
-            /// 방송 및 출발
-            announce();
+            /// 출발
             drive();
 
             /// 이동하기
             moveNext();
-            Thread.sleep(getSpeed());
 
             /// 도착 및 문 열기
+            announce();
             arrive();
             open();
 
             /// 탑승한 유저에게만 물어보기
-            if (isBoard()){
+            if (isBoard()) {
                 boolean asked = askWalkOut();
-
-                /// 문 열리는 대기 시간
-                Thread.sleep(250);
 
                 /// 내린다면, 그대로 하차
                 if (asked) {
                     walkOut();
-                    break;
-                } else {
-                    /// 아니라면 문닫기
                     close();
+                    break;
                 }
             }
+            close();
         }
     }
 

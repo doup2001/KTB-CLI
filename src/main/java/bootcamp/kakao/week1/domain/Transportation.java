@@ -23,6 +23,14 @@ public class Transportation {
     private boolean isBoard;
 
 
+
+
+
+
+
+
+
+
     /// 생성자
     public Transportation(String name, List<Station> stationList, int currentIndex, int speed) {
         this.name = name;
@@ -30,6 +38,15 @@ public class Transportation {
         this.currentIndex = currentIndex;
         this.speed = speed;
     }
+
+
+
+
+
+
+
+
+
 
     /**
      * 출발하는 함수
@@ -49,9 +66,8 @@ public class Transportation {
      * 유저가 내릴 건지 물어보는 함수
      */
     public boolean askWalkOut() {
-        System.out.println("[" + getName() + "] " +"이번 역에서 하차하시겠습니까 ?");
+        System.out.println("[" + getName() + "] " + "이번 역에서 하차하시겠습니까 ?");
 
-        /// 스캐너
         Scanner sc = new Scanner(System.in);
         String line = sc.nextLine();
 
@@ -70,7 +86,7 @@ public class Transportation {
     public void walkIn() {
 
         isBoard = true;
-        System.out.println("[" + getName() + "] " + Station.fromIndex(currentIndex).getLabel() + "에서 [" + getName() + "] 의 교통수단에 탑승했습니다.");
+        System.out.println("[" + getName() + "] 의 교통수단에 탑승했습니다.");
     }
 
     /**
@@ -79,14 +95,23 @@ public class Transportation {
     public void walkOut(){
 
         isBoard = false;
-        System.out.println("[" + getName() + "] " + Station.fromIndex(currentIndex).getLabel() + "에서 내립니다.");
+
+        boolean equals = Station.fromIndex(currentIndex).equals(Station.KAKAO_BOOTCAMP);
+
+        /// 도착 여부 메세지 변경
+        if (equals) {
+            System.out.println("[" + getName() + "] " + "카카오 테크 부트캠프역에서 정확하게 내렸습니다. ✨");
+        } else {
+            System.out.println("[" + getName() + "] 아쉽게도 " + Station.fromIndex(currentIndex).getLabel() + "에서 내립니다. 😭");
+        }
     }
 
     /**
      * 인덱스를 바탕으로 다음 역으로 이동하는 함수
      */
-    public void moveNext(){
-        System.out.println("[" + getName() + "] " + "이동중입니다....");
+    public void moveNext() throws InterruptedException {
+        System.out.println("[" + getName() + "] " + "... 이동중입니다....");
+        Thread.sleep(getSpeed());
         currentIndex++;
     }
 
@@ -98,10 +123,18 @@ public class Transportation {
         /// 역 정보 추출하기
         Station station = Station.fromIndex(currentIndex);
 
-        /// 다음 역 정보 추출하기
-        Station nextStation = Station.fromIndex(currentIndex + 1);
+        /// 마지막 역이라면 종점 메시지
+        if (station.equals(Station.KAKAO)) {
+            System.out.println("[" + getName() + "] 이번 정류장은 "
+                    + station.getLabel() + "입니다. 이번이 종점입니다.");
+        } else {
+            /// 마지막 역이 아니면 다음 역 출력
+            Station nextStation = Station.fromIndex(currentIndex + 1);
+            System.out.println("[" + getName() + "] 이번 정류장은 "
+                    + station.getLabel() + "입니다. 다음 정류장은 "
+                    + nextStation.getLabel());
+        }
 
-        System.out.println("[" + getName() + "] " + "이번 정류장은 " + station.getLabel() + "입니다. 다음 정류장은 " + nextStation.getLabel());
     }
 
     /**
@@ -114,14 +147,24 @@ public class Transportation {
     /**
      * 문이 닫히는 함수
      */
-    public void close() {
+    public void close() throws InterruptedException {
+        Thread.sleep(5000);
         System.out.println("[" + getName() + "] " + "문이 닫힙니다.");
     }
+
+
+
+
+
+
+
+
+
 
     /// 가져오는 Getter
     public String getName() {
 
-        String isBoarding = isBoard ? "✨탑승중✨" : "";
+        String isBoarding = isBoard ? "✨탑승중 ✨" : "";
         return isBoarding + name;
     }
 
@@ -134,7 +177,7 @@ public class Transportation {
     }
 
     public int getSpeed() {
-        int base = 12000;
+        int base = 1000;
         return base / speed;
     }
 

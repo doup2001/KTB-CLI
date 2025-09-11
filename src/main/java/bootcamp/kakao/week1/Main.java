@@ -1,7 +1,5 @@
 package bootcamp.kakao.week1;
 
-import bootcamp.kakao.week1.domain.bus.CityBus;
-import bootcamp.kakao.week1.domain.bus.IntercityBus;
 import bootcamp.kakao.week1.domain.subway.ChoonsikLine;
 import bootcamp.kakao.week1.domain.subway.RyanLine;
 
@@ -21,26 +19,22 @@ public class Main {
     }
 
     private static void startThread(int choice) {
-        /// 4개의 쓰레드풀 생성
-        ExecutorService executorService = Executors.newFixedThreadPool(4);
 
-        /// 4개의 쓰레드 생성
-        CityBus cityBus = new CityBus();
-        IntercityBus interCity = new IntercityBus();
+        /// 2개의 쓰레드풀 생성
+        ExecutorService executorService = Executors.newFixedThreadPool(2);
+
+        /// 2개의 쓰레드 생성
         RyanLine ryanLine = new RyanLine();
         ChoonsikLine choonsikLine = new ChoonsikLine();
 
         /// 쓰레드풀에서 작동한다.
-        executorService.execute(cityBus);
-        executorService.execute(interCity);
         executorService.execute(ryanLine);
         executorService.execute(choonsikLine);
 
+        /// 선택 바탕으로 실행
         switch (choice) {
-            case 1: cityBus.walkIn(); break;
-            case 2: interCity.walkIn(); break;
-            case 3: ryanLine.walkIn(); break;
-            case 4: choonsikLine.walkIn(); break;
+            case 1: ryanLine.walkIn(); break;
+            case 2: choonsikLine.walkIn(); break;
             default:
                 System.out.println("잘못된 번호를 입력하여 탑승하지 못했습니다.");
                 break;
@@ -61,10 +55,8 @@ public class Main {
         System.out.println("david(이도연)/클라우드의 교통 시뮬레이터");
         System.out.println("================================\n");
         System.out.println("** 카테부역까지 탑승할 교통수단을 선택하세요 **");
-        System.out.println("1. 버스 - 시내버스");
-        System.out.println("2. 버스 - 시외버스");
-        System.out.println("3. 지하철 - 라이언호선");
-        System.out.println("4. 지하철 - 춘식호선\n");
+        System.out.println("1. 지하철 - 라이언호선");
+        System.out.println("2. 지하철 - 춘식호선\n");
         System.out.println("================================");
 
         /// 값 입력
