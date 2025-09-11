@@ -1,4 +1,4 @@
-package bootcamp.kakao.week1.domain;
+package bootcamp.kakao.week1;
 
 import java.util.ArrayList;
 import java.util.List;

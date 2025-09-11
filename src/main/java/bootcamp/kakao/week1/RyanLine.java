@@ -1,6 +1,4 @@
-package bootcamp.kakao.week1.domain.subway;
-
-import bootcamp.kakao.week1.domain.Station;
+package bootcamp.kakao.week1;
 
 /// 라이언-선은 지하철에서 모든 역에 정차한다.
 public class RyanLine extends Subway implements Runnable {

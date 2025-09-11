@@ -1,8 +1,5 @@
 package bootcamp.kakao.week1;
 
-import bootcamp.kakao.week1.domain.subway.ChoonsikLine;
-import bootcamp.kakao.week1.domain.subway.RyanLine;
-
 import java.util.Scanner;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;

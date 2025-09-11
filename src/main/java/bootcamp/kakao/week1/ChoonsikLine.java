@@ -1,6 +1,4 @@
-package bootcamp.kakao.week1.domain.subway;
-
-import bootcamp.kakao.week1.domain.Station;
+package bootcamp.kakao.week1;
 
 /// 춘식이-선(급행)는 지하철에서 홀수 역만 지나간다.
 public class ChoonsikLine extends Subway implements Runnable {

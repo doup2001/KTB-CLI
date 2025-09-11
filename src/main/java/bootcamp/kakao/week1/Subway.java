@@ -1,7 +1,4 @@
-package bootcamp.kakao.week1.domain.subway;
-
-import bootcamp.kakao.week1.domain.Station;
-import bootcamp.kakao.week1.domain.Transportation;
+package bootcamp.kakao.week1;
 
 import java.util.List;
 
