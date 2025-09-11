@@ -2,14 +2,13 @@ package bootcamp.kakao.week1.domain.bus;
 
 import bootcamp.kakao.week1.domain.Station;
 
-import java.util.List;
-
 /// 시외버스는 한번에 KTB 버스정류장으로 이동한다.
-public class IntercityBus extends Bus {
+public class IntercityBus extends Bus implements Runnable{
 
     /// 생성자
-    public IntercityBus(String name, List<Station> stationList, int currentIndex, int speed, boolean isBell) {
-        super(name, stationList, currentIndex, speed, isBell);
+    public IntercityBus() {
+        super("시외버스", Station.getAllStations(), 0, 8, false);
+
     }
 
     @Override
@@ -17,4 +16,9 @@ public class IntercityBus extends Bus {
 
     }
 
+    @Override
+    public void run() {
+        System.out.println("[시외 버스] - 작동 되었습니다.");
+
+    }
 }
