@@ -52,21 +52,21 @@ public class Transportation {
      * 출발하는 함수
      */
     public void drive(){
-        System.out.println("[" + getName() + "] " + Station.fromIndex(currentIndex).getLabel() + "에서 출발합니다.");
+        System.out.println("[" + getName() + "] " + Station.fromIndex(currentIndex).getName() + "에서 출발합니다.");
     }
 
     /**
      * 도착하는 함수
      */
     public void arrive(){
-        System.out.println("[" + getName() + "] " + Station.fromIndex(currentIndex).getLabel() + "에 도착하였습니다.");
+        System.out.println("[" + getName() + "] " + Station.fromIndex(currentIndex).getName() + "에 도착하였습니다.");
     }
 
     /**
      * 유저가 내릴 건지 물어보는 함수
      */
     public boolean askWalkOut() {
-        System.out.println("[" + getName() + "] " + "이번 역에서 하차하시겠습니까 ?");
+        System.out.println("[" + getName() + "] " + Station.fromIndex(currentIndex).getName() + "에서 하차하시겠습니까 ?");
 
         Scanner sc = new Scanner(System.in);
         String line = sc.nextLine();
@@ -96,13 +96,14 @@ public class Transportation {
 
         isBoard = false;
 
-        boolean equals = Station.fromIndex(currentIndex).equals(Station.KAKAO_BOOTCAMP);
+        /// 카부캠에서 내린다면?
+        boolean equals = Station.fromIndex(currentIndex).equals(Station.fromIndex(4));
 
         /// 도착 여부 메세지 변경
         if (equals) {
             System.out.println("[" + getName() + "] " + "카카오 테크 부트캠프역에서 정확하게 내렸습니다. ✨");
         } else {
-            System.out.println("[" + getName() + "] 아쉽게도 " + Station.fromIndex(currentIndex).getLabel() + "에서 내립니다. 😭");
+            System.out.println("[" + getName() + "] 아쉽게도 " + Station.fromIndex(currentIndex).getName() + "에서 내립니다. 😭");
         }
     }
 
@@ -124,15 +125,15 @@ public class Transportation {
         Station station = Station.fromIndex(currentIndex);
 
         /// 마지막 역이라면 종점 메시지
-        if (station.equals(Station.KAKAO)) {
+        if (station.equals(Station.fromIndex(6))) {
             System.out.println("[" + getName() + "] 이번 정류장은 "
-                    + station.getLabel() + "입니다. 이번이 종점입니다.");
+                    + station.getName() + "입니다. 이번이 종점입니다.");
         } else {
             /// 마지막 역이 아니면 다음 역 출력
             Station nextStation = Station.fromIndex(currentIndex + 1);
             System.out.println("[" + getName() + "] 이번 정류장은 "
-                    + station.getLabel() + "입니다. 다음 정류장은 "
-                    + nextStation.getLabel());
+                    + station.getName() + "입니다. 다음 정류장은 "
+                    + nextStation.getName());
         }
 
     }

@@ -12,7 +12,7 @@ public class ChoonsikLine extends Subway implements Runnable {
      * 일부 역에서는 정차를 하지 않는 메서드 입니다.
      */
     public void announceSkip() {
-        System.out.println("[" + getName() + "] " + Station.fromIndex(getCurrentIndex()).getLabel() + "을 정차하지 않고 통과합니다.");
+        System.out.println("[" + getName() + "] " + Station.fromIndex(getCurrentIndex()).getName() + "을 정차하지 않고 통과합니다.");
     }
 
     /// 운행조건 함수
