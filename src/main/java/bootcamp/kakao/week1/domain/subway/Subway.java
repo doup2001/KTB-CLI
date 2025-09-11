@@ -20,7 +20,7 @@ public class Subway extends Transportation{
     /**
      * 운행 조건 저장하는 함수
      */
-    public void stop(){
+    public void stop() throws InterruptedException {
 
     }
 

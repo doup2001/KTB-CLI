@@ -15,7 +15,7 @@ public class RyanLine extends Subway implements Runnable {
      * - speed가 클수록 더 빨리 도착하도록
      */
     @Override
-    public void stop() {
+    public void stop() throws InterruptedException {
 
         int lastIdx = getStationList().size() - 1;
         /// 종점이 올 때까지 실행
@@ -25,18 +25,16 @@ public class RyanLine extends Subway implements Runnable {
             announce();
             drive();
 
-            /// 이동 시간: 기본 속도를 해당하는 speed에 따라서 나누기
-            try {
-                moveNext();
-                Thread.sleep(getSpeed());
-            } catch (InterruptedException ignored) {}
+            /// 이동하기
+            moveNext();
+            Thread.sleep(getSpeed());
 
             /// 도착 및 문 열기
             arrive();
             open();
 
-            try {
-                /// 내릴지 물어보기
+            /// 탑승한 유저에게만 물어보기
+            if (isBoard()){
                 boolean asked = askWalkOut();
 
                 /// 문 열리는 대기 시간
@@ -51,14 +49,17 @@ public class RyanLine extends Subway implements Runnable {
                     close();
                 }
             }
-            catch (InterruptedException ignored) {}
         }
     }
 
     @Override
     public void run() {
-        System.out.println("[라이언 라인] - 작동되었습니다");
-        stop();
+
+        try {
+            stop();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
         System.out.println("[라이언 라인] - 운행 종료");
     }
 }
