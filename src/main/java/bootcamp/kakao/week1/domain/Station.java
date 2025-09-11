@@ -1,5 +1,7 @@
 package bootcamp.kakao.week1.domain;
 
+import java.util.List;
+
 public enum Station {
 
     HOME("우리집"),
@@ -34,6 +36,11 @@ public enum Station {
             }
         }
         throw new IllegalArgumentException("해당 이름의 역 없음: " + name);
+    }
+
+    /// 전체 스테이션 가져오기
+    public static List<Station> getAllStations() {
+        return List.of(Station.values());
     }
 
     /// @Getter
