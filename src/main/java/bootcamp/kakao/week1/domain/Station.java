@@ -28,16 +28,6 @@ public enum Station {
         return stations[index];
     }
 
-    /// 이름으로 Station 찾기
-    public static Station fromName(String name) {
-        for (Station s : Station.values()) {
-            if (s.label.equals(name)) {
-                return s;
-            }
-        }
-        throw new IllegalArgumentException("해당 이름의 역 없음: " + name);
-    }
-
     /// 전체 스테이션 가져오기
     public static List<Station> getAllStations() {
         return List.of(Station.values());
