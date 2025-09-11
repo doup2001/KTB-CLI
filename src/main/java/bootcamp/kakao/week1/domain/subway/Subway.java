@@ -6,7 +6,7 @@ import bootcamp.kakao.week1.domain.Transportation;
 import java.util.List;
 
 /// 지하철 도메인
-public abstract class Subway extends Transportation {
+public class Subway extends Transportation{
 
     // 문이 열렸는지 체크
     boolean open;
@@ -20,5 +20,8 @@ public abstract class Subway extends Transportation {
     /**
      * 운행 조건 저장하는 함수
      */
-    public abstract void stop();
+    public void stop(){
+
+    }
+
 }
